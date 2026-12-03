@@ -1,3 +1,9 @@
+{{- if not (has .Values.keystone.username (list "liquid-ceph" "liquid-ceph2")) -}}
+{{- fail "keystone.username must be liquid-ceph or liquid-ceph2" -}}
+{{- end -}}
+{{- if and (eq .Values.keystone.username "liquid-ceph2") (not .Values.keystone.secondarySecretEnabled) -}}
+{{- fail "liquid-ceph2 requires keystone.secondarySecretEnabled=true" -}}
+{{- end -}}
 kind: Deployment
 apiVersion: apps/v1
 
@@ -53,11 +59,11 @@ spec:
           - name: OS_USER_DOMAIN_NAME
             value: "Default"
           - name: OS_USERNAME
-            value: "liquid-ceph"
+            value: {{ .Values.keystone.username | quote }}
           - name: OS_PASSWORD
             valueFrom:
               secretKeyRef:
-                name: liquid-ceph-openstack
+                name: {{ printf "%s-openstack" .Values.keystone.username | quote }}
                 key: password
           - name: OS_PROJECT_DOMAIN_NAME
             value: "Default"

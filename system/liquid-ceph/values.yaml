@@ -11,6 +11,11 @@ ceph:
   - "ip addr:port"
   - "ip addr2:port"
 
+keystone:
+  username: liquid-ceph
+  # Retain both Secrets when rolling back to the original user.
+  secondarySecretEnabled: false
+
 owner-info:
   support-group: containers
   helm-chart-url: https://github.com/sapcc/helm-charts/tree/master/system/liquid-ceph
